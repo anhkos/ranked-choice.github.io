@@ -1,0 +1,532 @@
+/* =============================================
+   Reset
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =============================================
+   Design tokens
+   ============================================= */
+:root {
+  --blue-dark:   #1a3a6e;
+  --blue:        #005ea2;
+  --blue-light:  #d9e8f6;
+  --green:       #2e8540;
+  --green-light: #e9f5ee;
+  --red:         #cd2026;
+  --red-light:   #fdf0f0;
+  --black:       #1b1b1b;
+  --gray-dark:   #5a5a5a;
+  --gray:        #c9c9c9;
+  --gray-light:  #f0f0f0;
+  --white:       #ffffff;
+  --yellow:      #ffdd00;
+}
+
+/* =============================================
+   Base
+   ============================================= */
+html { font-size: 16px; }
+
+body {
+  font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.2;
+  font-weight: normal;
+}
+h1 { font-size: 2rem;    margin-bottom: 0.5rem; }
+h2 { font-size: 1.5rem;  margin-bottom: 0.5rem; }
+h3 { font-size: 1.125rem; margin-bottom: 0.25rem; }
+
+p { margin-bottom: 1rem; }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--blue); }
+a:hover { color: var(--blue-dark); }
+
+/* =============================================
+   Layout
+   ============================================= */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  width: 100%;
+}
+
+main.container {
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
+  flex: 1;
+}
+
+/* =============================================
+   Site header
+   ============================================= */
+.site-header {
+  background: var(--blue-dark);
+  border-bottom: 4px solid var(--blue);
+  padding: 0.875rem 0;
+}
+
+.site-header .container {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.site-title {
+  font-family: Georgia, serif;
+  font-size: 1.125rem;
+  color: var(--white);
+  font-weight: normal;
+  letter-spacing: 0.02em;
+}
+
+.site-title strong {
+  font-weight: bold;
+}
+
+.header-election-name {
+  font-size: 0.875rem;
+  color: var(--blue-light);
+  padding-left: 1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* =============================================
+   Section dividers
+   ============================================= */
+.page-section {
+  margin-bottom: 2.5rem;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray-dark);
+  margin-bottom: 0.25rem;
+}
+
+/* =============================================
+   Forms
+   ============================================= */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  margin-bottom: 0.375rem;
+}
+
+.field-hint {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--gray-dark);
+  margin-bottom: 0.375rem;
+}
+
+input[type="text"] {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 2px solid var(--black);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--black);
+  outline: none;
+}
+
+input[type="text"]:focus {
+  outline: 3px solid var(--yellow);
+  outline-offset: 0;
+}
+
+/* =============================================
+   Buttons
+   ============================================= */
+.btn {
+  display: inline-block;
+  padding: 0.625rem 1.25rem;
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: 700;
+  border: 2px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.btn:focus {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--blue);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--black);
+  border-color: var(--black);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--gray-light);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--red);
+  border-color: var(--red);
+  font-size: 0.8125rem;
+  padding: 0.25rem 0.625rem;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--red);
+  color: var(--white);
+}
+
+.btn-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+/* =============================================
+   Cards
+   ============================================= */
+.card {
+  border: 2px solid var(--black);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--gray);
+}
+
+.card-title {
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+/* =============================================
+   Badges / Tags
+   ============================================= */
+.badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.badge-green { background: var(--green);     color: var(--white); }
+.badge-red   { background: var(--red);       color: var(--white); }
+.badge-gray  { background: var(--gray);      color: var(--black); }
+.badge-blue  { background: var(--blue);      color: var(--white); }
+
+/* =============================================
+   Candidate option buttons (voting)
+   ============================================= */
+.candidates-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.candidate-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--gray);
+  background: var(--white);
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: inherit;
+  text-align: left;
+  transition: border-color 0.08s, background 0.08s;
+}
+
+.candidate-btn:hover:not(.is-ranked) {
+  border-color: var(--blue);
+  background: var(--blue-light);
+}
+
+.candidate-btn.is-ranked {
+  border-color: var(--black);
+  background: var(--gray-light);
+}
+
+.candidate-btn:focus {
+  outline: 3px solid var(--yellow);
+  outline-offset: 0;
+}
+
+.rank-indicator {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--blue);
+  background: var(--white);
+  border: 2px solid var(--blue);
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.candidate-hint {
+  font-size: 0.8125rem;
+  color: var(--gray-dark);
+}
+
+/* =============================================
+   Ranking summary
+   ============================================= */
+.ranking-summary {
+  border-left: 4px solid var(--blue);
+  padding: 0.75rem 1rem;
+  background: var(--blue-light);
+  margin-bottom: 1.5rem;
+}
+
+.ranking-summary-label {
+  font-weight: 700;
+  font-size: 0.875rem;
+  margin-bottom: 0.375rem;
+}
+
+.ranking-summary ol {
+  margin-left: 1.25rem;
+}
+
+.ranking-summary li {
+  margin-bottom: 0.125rem;
+}
+
+.ranking-note {
+  font-size: 0.8125rem;
+  color: var(--gray-dark);
+  margin-top: 0.5rem;
+}
+
+/* =============================================
+   Ballot counter strip
+   ============================================= */
+.ballot-strip {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--gray);
+  border-bottom: 1px solid var(--gray);
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--gray-dark);
+}
+
+.ballot-strip strong {
+  font-size: 1.125rem;
+  color: var(--black);
+  font-variant-numeric: tabular-nums;
+}
+
+/* =============================================
+   Results
+   ============================================= */
+.winner-banner {
+  border-left: 6px solid var(--green);
+  padding: 1.25rem 1.5rem;
+  background: var(--green-light);
+  margin-bottom: 2rem;
+}
+
+.winner-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 0.25rem;
+}
+
+.winner-name {
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  color: var(--black);
+}
+
+.winner-subtitle {
+  font-size: 0.875rem;
+  color: var(--gray-dark);
+  margin-top: 0.25rem;
+}
+
+/* =============================================
+   Round tables
+   ============================================= */
+.round-block {
+  margin-bottom: 1.5rem;
+}
+
+.round-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.round-number {
+  font-family: Georgia, serif;
+  font-size: 0.9375rem;
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+th {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--gray-light);
+  border: 1px solid var(--gray);
+  white-space: nowrap;
+}
+
+td {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--gray);
+  vertical-align: middle;
+}
+
+tr.row-winner { background: var(--green-light); }
+tr.row-eliminated { background: var(--red-light); color: var(--gray-dark); }
+
+/* Bar chart inside table */
+.vote-bar-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vote-bar {
+  height: 12px;
+  background: var(--blue);
+  min-width: 2px;
+  flex-shrink: 0;
+}
+
+tr.row-winner   .vote-bar { background: var(--green); }
+tr.row-eliminated .vote-bar { background: var(--gray); }
+
+/* =============================================
+   Candidate list (create election)
+   ============================================= */
+.candidate-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--gray);
+  background: var(--gray-light);
+  margin-bottom: 0.375rem;
+}
+
+.candidate-item-name {
+  font-weight: 600;
+}
+
+.candidate-item-num {
+  color: var(--gray-dark);
+  font-size: 0.875rem;
+  margin-right: 0.5rem;
+}
+
+.add-candidate-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.add-candidate-row input {
+  flex: 1;
+}
+
+/* =============================================
+   Utility
+   ============================================= */
+.text-muted   { color: var(--gray-dark); font-size: 0.875rem; }
+.text-small   { font-size: 0.875rem; }
+.text-right   { text-align: right; }
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--gray);
+  margin: 2rem 0;
+}
